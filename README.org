@@ -1,1 +1,25 @@
 [[./logo.png]]
+
+* 🕉 East or West, Om is best!
+
+Blabla intro
+
+
+* What I appreciate as...
+- As a student
+  + [ ] Part of the proofs left as exercises
+  + [ ] Pleasant, colorful
+  + [ ] Important results highlighted
+  + [ ] Space in margins
+
+- As a profesor
+- As a writer
+  + [ ] Not possible to forget TODO/dummy_fields in the final version
+  + [ ] Customization options that are easy to use
+  + [ ] Comments for edits
+  + [ ] Multilangage support
+  + [ ] Line numbers
+  + [ ] Cleveref
+- As a reader
+
+Add a file like init.el to make customization ez.

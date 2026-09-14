@@ -1,0 +1,713 @@
+%% WARNING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This file is generated automatically by tangling ganesha.org
+% Editing it directly is DEPRECIATED
+%
+
+% [[file:ganesha.org::*Packages][Packages:1]]
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ganesha}[2023/08/21 Ganesha package]
+% Packages:1 ends here
+
+% [[file:ganesha.org::*Packages][Packages:2]]
+\DeclareOption{nondraft}{
+  \let\nondraftversion=T%
+}
+\DeclareOption{student}{
+  \let\studentversion=T%
+}
+\DeclareOption{printable}{
+  \let\printableversion=T%
+}
+\DeclareOption{compact}{
+  \let\compactversion=T%
+}
+\DeclareOption{defaultroman}{
+  \let\defaultroman=T%
+}
+
+\DeclareOption*{\PackageWarning{ganeshapackage}{Unknown ‘\CurrentOption’}}
+\ProcessOptions\relax
+% Packages:2 ends here
+
+% [[file:ganesha.org::*Packages][Packages:3]]
+\RequirePackage{xcolor}            % Custom colors
+\RequirePackage[a4paper]{geometry} % Custom page format and margins
+\RequirePackage{lmodern}           % Pretty sf font
+\ifdefined\defaultroman\relax\else%
+\RequirePackage{ebgaramond}        % Pretty rm font
+\fi%
+\RequirePackage{tikz}
+\usetikzlibrary{calc}          % Advanced coordinates calculations
+\RequirePackage{tikzpagenodes}     % Tikz nodes for page (e.g page.north east)
+\RequirePackage{titlesec}          % Custom section style
+\RequirePackage{amssymb}           % More symbols
+\RequirePackage[nointegrals]{wasysym}           % Even more symbols
+\RequirePackage{draftwatermark}    % Watermark
+\RequirePackage{fancyhdr}          % Custom header/footer
+\RequirePackage{lastpage}          % Get the total number of pages easily
+\RequirePackage[font={itshape, footnotesize}]{quoting} % For quoting
+\RequirePackage{changepage}        % Change margins locally, needed for quote
+\RequirePackage{amsthm}            % Theorems style
+\RequirePackage[most]{tcolorbox}   % Fancy boxes
+\RequirePackage{enotez}            % Endnotes (used for inline exercises)
+\RequirePackage{ocgx}              % Optional group content for Hints
+\RequirePackage{enumitem}          % Customize enumerate environements (for exercices)
+\RequirePackage{etex}              % Computation with LaTeX variables
+\RequirePackage{algorithm}         % Algorithm environment
+\RequirePackage{algpseudocodex}    % Algorithm syntax
+\RequirePackage{minted}            % Syntax highlight
+\RequirePackage{babel}             % Multilanguage support
+% Packages:3 ends here
+
+% [[file:ganesha.org::*Color theme][Color theme:1]]
+\definecolor{gBlack}{HTML}{1d2021}  % Gruvbox 234
+\definecolor{gGray}{HTML}{665c54}   % Gruvbox 241
+\definecolor{gWhite}{HTML}{fbf1c7}  % Gruvbox 229
+\definecolor{gRed}{HTML}{cc241d}    % Gruvbox 124
+\definecolor{gOrange}{HTML}{d65d0e} % Gruvbox 166
+\definecolor{gYellow}{HTML}{d79921} % Gruvbox 172
+\definecolor{gGreen}{HTML}{98971a}  % Gruvbox 106
+\definecolor{gAqua}{HTML}{689d6a}   % Gruvbox 72
+\definecolor{gBlue}{HTML}{458588}   % Gruvbox 66
+\definecolor{gPurple}{HTML}{b16286} % Gruvbox 132
+% Color theme:1 ends here
+
+% [[file:ganesha.org::*Color theme][Color theme:2]]
+\newcommand{\background}{white}
+\newcommand{\foreground}{gBlack} % e.g. text
+\newcommand{\fstAccent}{gBlue}   % e.g. first page header, section, highlighted text
+\newcommand{\sndAccent}{gYellow} % e.g. algorithm, in-line exercise
+% Color theme:2 ends here
+
+% [[file:ganesha.org::*Color theme][Color theme:3]]
+\newcommand{\switchAccents}{
+  \let\tmp\fstAccent%
+  \let\fstAccent\sndAccent%
+  \let\sndAccent\tmp%
+}
+% Color theme:3 ends here
+
+% [[file:ganesha.org::*Geometry][Geometry:1]]
+\ifdefined\compactversion
+  \geometry{top=2cm, bottom=2cm, inner=2cm, outer=2cm}
+\else
+  \geometry{top=2cm, bottom=4cm, inner=2cm, outer=5.5cm}
+\fi
+
+
+\geometry{headheight=14pt} % Needed for fancyhdr to fit the layout
+
+\ifdefined\printableversion
+  \geometry{twoside}
+\fi
+% Geometry:1 ends here
+
+% [[file:ganesha.org::*Pretty header][Pretty header:1]]
+\newcommand{\phForeword}{This is foreword\nondrafterror{Default phForeword value}}
+\newcommand{\phTopic}{This is topic\nondrafterror{Default phTopic value}}
+\newcommand{\phNEinfo}{This is NEinfo\nondrafterror{Default phNEinfo value}}
+\newcommand{\phSEinfo}{This is SEinfo\nondrafterror{Default phSEinfo value}}
+% Pretty header:1 ends here
+
+% [[file:ganesha.org::*Pretty header][Pretty header:2]]
+\newcommand{\makeprettyheader}{
+    \thispagestyle{ganeshaWithoutHeaders} % No normal header for the first page
+    \sffamily % Switch to sans-serif font
+    \ifdefined\compactversion%
+      \begin{tikzpicture}[remember picture,overlay] % ---------------------------------------
+        % Rectangle filled with \fstAccent
+        \fill[\fstAccent]
+        (current page.north west) -- (current page.north east) --
+        ([yshift=-.2cm]current page.north east |- current page text area.north east) --
+        ([yshift=-.2cm]current page.north west |- current page text area.north west) -- cycle;
+        % Foreword text
+        \node[font=\sffamily\bfseries\color{white},anchor=north west,
+            xshift= .3em,yshift= -.6em] at (current page.north west)
+            {\fontsize{30}{30}\selectfont \phForeword};
+        % Topic text
+        \node[font=\sffamily\bfseries\color{white},anchor= south west,
+            xshift= 1.3em,yshift= -1.9cm] at (current page.north west)
+            {\fontsize{15}{30}\selectfont \phTopic};
+        % SEinfo text (typically authors)
+        \node[font=\sffamily\bfseries\color{white},anchor=south east,
+            xshift= -.2cm,yshift= -1.9cm] at (current page.north east)
+            {\fontsize{10}{15}\selectfont\phSEinfo};
+        % NEinfo text (typically date)
+        \node[font=\sffamily\bfseries\color{white},anchor=north east,
+            xshift= -.2cm,yshift= -.6em] at (current page.north east)
+            {\fontsize{10}{15}\selectfont\phNEinfo};
+      \end{tikzpicture} % ---------------------------------------------------------------------------------------------------------------------------
+      \vspace{2em}  % Let some space before the beginning of the document
+    \else
+      \begin{tikzpicture}[remember picture,overlay] % ---------------------------------------
+        % Rectangle filled with \fstAccent
+        \fill[\fstAccent]
+        (current page.north west) -- (current page.north east) --
+        ([yshift=-1.6cm]current page.north east |- current page text area.north east) --
+        ([yshift=-1.6cm]current page.north west |- current page text area.north west) -- cycle;
+        % Foreword text
+        \node[font=\sffamily\bfseries\color{white},anchor=north west,
+            xshift= 1cm,yshift= -.9cm] at (current page.north west)
+            {\fontsize{50}{60}\selectfont \phForeword};
+        % Topic text
+        \node[font=\sffamily\bfseries\color{white},anchor=west,
+            xshift= 2cm,yshift= -3cm] at (current page.north west)
+            {\fontsize{20}{30}\selectfont \phTopic};
+        % SEinfo text (typically authors)
+        \node[font=\sffamily\bfseries\color{white},anchor=north east,
+            xshift= -.2cm,yshift= -2.9cm] at (current page.north east)
+            {\fontsize{10}{15}\selectfont\phSEinfo};
+        % NEinfo text (typically date)
+        \node[font=\sffamily\bfseries\color{white},anchor=north east,
+            xshift= -.2cm,yshift= -.2cm] at (current page.north east)
+            {\fontsize{10}{15}\selectfont\phNEinfo};
+      \end{tikzpicture} % ---------------------------------------------------------------------------------------------------------------------------
+      \vspace{8cm}  % Let some space before the beginning of the document
+    \fi
+    \rmfamily     % Switch back to roman font
+    \par\noindent % Start without indent (as just after a section)
+}
+% Pretty header:2 ends here
+
+% [[file:ganesha.org::*Header/Footer][Header/Footer:1]]
+\newcommand{\headerleft}{HeaderLeft\nondrafterror{Default headerleft value}}
+\newcommand{\headerright}{HeaderRight\nondrafterror{Default headerright value}}
+% Header/Footer:1 ends here
+
+% [[file:ganesha.org::*Header/Footer][Header/Footer:2]]
+\fancypagestyle{ganeshaWithHeaders}{
+  \fancyhead{} % Reset the header
+  \fancyhead[L]{\textsf{\headerleft}}
+  \fancyhead[R]{\textsf{\headerright}}
+  \fancyfoot[C]{\textbf{\thepage/\pageref{LastPage}}}
+}
+
+\pagestyle{ganeshaWithHeaders}
+% Header/Footer:2 ends here
+
+% [[file:ganesha.org::*Header/Footer][Header/Footer:3]]
+\fancypagestyle{ganeshaWithoutHeaders}{
+  \fancyhead{} % Reset the header
+  \fancyfoot[C]{\textbf{\thepage/\pageref{LastPage}}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+% Header/Footer:3 ends here
+
+\newcommand*{\numberinmargin}[1]{%
+  \makebox[0pt][r]{%
+    \makebox[\marginparwidth][c]{\color{gGray!50}\texttt{(#1)}}%
+    % \hskip\marginparsep
+  }%
+}
+% [[file:ganesha.org::*Sections][Sections:1]]
+% Section style
+\titleformat{\section}
+    {\color{\fstAccent}\normalfont\sffamily\Large\bfseries}
+    {\numberinmargin{\thesection}\(\blacksquare\)}
+    {.5em}{}
+\titleformat{name=\section, numberless}
+    {\color{\fstAccent}\normalfont\sffamily\Large\bfseries}
+    {\(\blacksquare\)}
+    {.5em}{}
+% Sections:1 ends here
+
+% [[file:ganesha.org::*Sections][Sections:2]]
+\titleformat{\subsection}
+    {\normalfont\sffamily\large\bfseries}
+    {\numberinmargin{\thesubsection}\rotatebox[origin=c]{45}{\(\blacksquare\)}}
+    {.5em}{}
+\titleformat{name=\subsection, numberless}
+    {\normalfont\sffamily\large\bfseries}
+    {\rotatebox[origin=c]{45}{\(\blacksquare\)}}
+    {.5em}{}
+% Sections:2 ends here
+
+% [[file:ganesha.org::*Sections][Sections:3]]
+\titleformat{\subsubsection}
+    {\normalfont\sffamily\bfseries}
+    {\numberinmargin{\thesubsubsection}\(\bullet\)}
+    {.5em}{}
+\titleformat{name=\subsubsection, numberless}
+    {\normalfont\sffamily\bfseries}
+    {\(\bullet\)}
+    {.5em}{}
+% Sections:3 ends here
+
+% [[file:ganesha.org::*Boxes][Boxes:1]]
+% The arguments of the commands stands for: name, color, before, after
+\newcommand{\newganeshabox}[4]{%
+  \newtcolorbox{#1}{
+    enhanced,
+    colback=#2!20!white,
+    boxrule=0pt,frame hidden,
+    borderline west={1mm}{0mm}{#2},
+    borderline east={1pt}{0mm}{#2, dotted},
+    before upper = {#3 },
+    after upper = {#4}
+  }
+}
+% Boxes:1 ends here
+
+% [[file:ganesha.org::*Others][Others:1]]
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+% Others:1 ends here
+
+% [[file:ganesha.org::*Multilanguage support][Multilanguage support:1]]
+\newcommand{\ganeshadefinitionname}{Definition}
+\addto\captionsenglish{\renewcommand{\ganeshadefinitionname}{Definition}}
+\addto\captionsfrench{\renewcommand{\ganeshadefinitionname}{Définition}}
+\newcommand{\ganeshatheoremname}{Theorem}
+\addto\captionsenglish{\renewcommand{\ganeshatheoremname}{Theorem}}
+\addto\captionsfrench{\renewcommand{\ganeshatheoremname}{Théorème}}
+\newcommand{\ganeshalemmaname}{Lemma}
+\addto\captionsenglish{\renewcommand{\ganeshalemmaname}{Lemma}}
+\addto\captionsfrench{\renewcommand{\ganeshalemmaname}{Lemme}}
+\newcommand{\ganeshacorollaryname}{Corollary}
+\addto\captionsenglish{\renewcommand{\ganeshacorollaryname}{Corollary}}
+\addto\captionsfrench{\renewcommand{\ganeshacorollaryname}{Corrolaire}}
+\newcommand{\ganeshapropositionname}{Proposition}
+\addto\captionsenglish{\renewcommand{\ganeshapropositionname}{Proposition}}
+\addto\captionsfrench{\renewcommand{\ganeshapropositionname}{Proposition}}
+\newcommand{\ganeshaproofname}{Proof}
+\addto\captionsenglish{\renewcommand{\ganeshaproofname}{Proof}}
+\addto\captionsfrench{\renewcommand{\ganeshaproofname}{Démonstration}}
+\newcommand{\ganeshaalgorithmname}{Algorithm}
+\addto\captionsenglish{\renewcommand{\ganeshaalgorithmname}{Algorithm}}
+\addto\captionsfrench{\renewcommand{\ganeshaalgorithmname}{Algorithme}}
+\newcommand{\ganeshaanswername}{Answer}
+\addto\captionsenglish{\renewcommand{\ganeshaanswername}{Answer}}
+\addto\captionsfrench{\renewcommand{\ganeshaanswername}{Solution}}
+\newcommand{\ganeshahintname}{Hint}
+\addto\captionsenglish{\renewcommand{\ganeshahintname}{Hint}}
+\addto\captionsfrench{\renewcommand{\ganeshahintname}{Indication}}
+\newcommand{\ganeshaquestionname}{Question}
+\addto\captionsenglish{\renewcommand{\ganeshaquestionname}{Question}}
+\addto\captionsfrench{\renewcommand{\ganeshaquestionname}{Question}}
+% Multilanguage support:1 ends here
+
+% [[file:ganesha.org::*Quotes][Quotes:1]]
+\renewenvironment{quote}[1][Author's name]
+{
+  % Trick bypassing the fact that reference macros are not authorized in
+  % ending part
+  \newcommand{\authorquote}{#1}
+  \begin{quoting}\noindent
+}
+{
+  % Huge penalty if quote and source are away from each other
+  \csname @beginparpenalty\endcsname10000
+  % Locally retrieve document margin to right align source on right margin
+  \begin{adjustwidth}{-1cm}{-1cm}
+  \begin{flushright}
+    \normalfont\small\color{\fstAccent}--- \authorquote
+  \end{flushright}
+  \end{adjustwidth}
+  \end{quoting}
+  \par % Indent after quote
+}
+% Quotes:1 ends here
+
+% [[file:ganesha.org::*Math environements][Math environements:1]]
+\theoremstyle{plain} % Boldface title, Italicized body
+\newtheorem{definition}{\ganeshadefinitionname}
+\newtheorem{theorem}[definition]{\ganeshatheoremname}
+\newtheorem{lemma}[definition]{\ganeshalemmaname}
+\newtheorem{corollary}[definition]{\ganeshacorollaryname}
+\newtheorem{proposition}[definition]{\ganeshapropositionname}
+% Math environements:1 ends here
+
+% [[file:ganesha.org::*Math environements][Math environements:2]]
+\let\proof\undefined%
+\let\endproof\undefined%
+
+\newtcolorbox{proof}[1][]{%
+  empty,title=\null,
+before=\par\medskip\noindent,parbox=false,boxsep=0pt,left=0pt,right=3mm,top=4pt,
+breakable,pad at break*=0mm,vfill before first,
+overlay unbroken={\draw[\sndAccent,line width=1pt]
+([yshift=-.5em, xshift=-.5em]frame.north west)--([xshift=-.5em]frame.south west)
+--([xshift=-.5em]frame.south east); },
+overlay first={\draw[\sndAccent,line width=1pt]
+([xshift=-.5em, yshift=-.5em]frame.north west)--([xshift=-0.5em]frame.south
+west); },
+overlay middle={\draw[\sndAccent,line width=1pt] ([xshift=-0.5em]frame.north west)
+--([xshift=-0.5em]frame.south west); },
+overlay last={\draw[\sndAccent,line width=1pt] ([xshift=-0.5em]frame.north west)
+  --([xshift=-0.5em]frame.south west)--([xshift=-.5em]frame.south east); },
+before upper = {%
+  \ifx&#1&% % If the argument is empry
+    \textit{\textcolor{\sndAccent}{\textbf{\ganeshaproofname.}}}\;
+  \else
+    \textit{\textcolor{\sndAccent}{\textbf{\ganeshaproofname} (#1)\textbf{.}}}\;
+  \fi
+  \color{gGray}
+},
+after upper = {\null\hfill\textcolor{\sndAccent}{\(\blacksquare\)}},
+before skip = 0em,
+use color stack
+}
+% Math environements:2 ends here
+
+% [[file:ganesha.org::*Draft-only commands][Draft-only commands:1]]
+\newcommand{\nondrafterror}[1]{
+  \ifdefined\nondraftversion%
+    \PackageError{ganesha.sty}{#1}{}
+      % Change interaction mode (if not yet in batchmode)
+    \batchmode%
+    % Ask for terminal input (which will be stored in \foo)
+    % This will cause a fatal error
+    \read-1 to \foo%
+  \else\null%
+  \fi
+}
+% Draft-only commands:1 ends here
+
+% [[file:ganesha.org::*Draft watermark][Draft watermark:1]]
+\SetWatermarkScale{.7}
+\SetWatermarkColor{\sndAccent!15}
+
+\ifdefined\nondraftversion%
+  \SetWatermarkText{}
+\else
+  \SetWatermarkText{
+    \normalfont
+    Draft version\\
+    {\Huge\bfseries\normalshape Final versions are obtained by adding the \texttt{nondraft} option to \texttt{ganesha}}
+  }
+\fi
+% Draft watermark:1 ends here
+
+% [[file:ganesha.org::*Line numbers][Line numbers:1]]
+% Specify a verbatim list of numbers (or items) to be on the side of the text block
+\newcommand{\numberlist}[1][r]{%
+  \begin{tabular}{#1}
+    \strut
+     1 \\  2 \\  3 \\  4 \\  5 \\  6 \\  7 \\  8 \\  9 \\ 10 \\
+    11 \\ 12 \\ 13 \\ 14 \\ 15 \\ 16 \\ 17 \\ 18 \\ 19 \\ 20 \\
+    21 \\ 22 \\ 23 \\ 24 \\ 25 \\ 26 \\ 27 \\ 28 \\ 29 \\ 20 \\
+    31 \\ 32 \\ 33 \\ 34 \\ 35 \\ 36 \\ 37 \\ 38 \\ 39 \\ 30 \\
+    41 \\ 42 \\ 43 \\ 44 \\ 45 \\ 46 \\ 47 \\ 48 \\ 49 \\ 50 \\
+    51 \\ 52 \\ 53 \\ 54 \\ 55 \\ 56
+  \end{tabular}%
+}
+
+\newcommand{\ganeshalinenumbers}{%
+    \ttfamily\color{gGray!50}% Font/colour used for number list
+    % Numbers on left
+    \makebox[0pt][r]{\raisebox{-\height}{%
+      \numberlist[r]% Print numbers, right-aligned
+    }%
+    \hspace{.5em}% Space between left numbers and text block
+    }%
+    \hspace*{\textwidth}% Just to right side of text block
+    \hspace{.5em}% Space between right numbers and text block
+    \makebox[0pt][l]{\raisebox{-\height}{%
+      \numberlist[l]% Print numbers, left-aligned
+    }}%
+}
+% Line numbers:1 ends here
+
+% [[file:ganesha.org::*Line numbers][Line numbers:2]]
+\ifdefined\nondraftversion%
+\else
+  \AddToShipoutPictureFG{%
+    \AtTextUpperLeft{\ganeshalinenumbers}
+  }
+\fi
+% Line numbers:2 ends here
+
+% [[file:ganesha.org::*Teacher-only environnements][Teacher-only environnements:1]]
+\newtcolorbox{answer}[1][]{%
+  empty,title=\null,
+before=\par\medskip\noindent,parbox=false,boxsep=0pt,left=0pt,right=3mm,top=4pt,
+breakable,pad at break*=0mm,vfill before first,
+overlay unbroken={\draw[\sndAccent,line width=1pt, dotted]
+([yshift=-.5em, xshift=-.5em]frame.north west)--([xshift=-.5em]frame.south west)
+--([xshift=-.5em]frame.south east); },
+overlay first={\draw[\sndAccent,line width=1pt, dotted]
+([xshift=-.5em, yshift=-.5em]frame.north west)--([xshift=-0.5em]frame.south
+west); },
+overlay middle={\draw[\sndAccent,line width=1pt, dotted] ([xshift=-0.5em]frame.north west)
+--([xshift=-0.5em]frame.south west); },
+overlay last={\draw[\sndAccent,line width=1pt, dotted] ([xshift=-0.5em]frame.north west)
+  --([xshift=-0.5em]frame.south west)--([xshift=-.5em]frame.south east); },
+before upper = {%
+  \ifx&#1&% % If the argument is empry
+    \textit{\textcolor{\sndAccent}{\textbf{\ganeshaanswername.}}}\;
+  \else
+    \textit{\textcolor{\sndAccent}{\textbf{\ganeshaanswername} (#1)\textbf{.}}}\;
+  \fi
+  \color{gGray}
+},
+after upper = {\null\hfill\textcolor{\sndAccent}{\(\square\)}},
+before skip = 0em,
+use color stack
+}
+% Teacher-only environnements:1 ends here
+
+% [[file:ganesha.org::*Teacher-only environnements][Teacher-only environnements:2]]
+\ifdefined\studentversion%
+  \NewEnviron{hide}{}
+  \let\answer\hide%
+  \let\endanswer\endhide%
+\fi
+% Teacher-only environnements:2 ends here
+
+% [[file:ganesha.org::*In-line exercices][In-line exercices:1]]
+\newcommand{\EXOtcbox}[1]{
+  \tcbsidebyside[
+        bicolor,
+        sidebyside,
+        sidebyside adapt=both,
+        sidebyside gap=5pt,
+        top=0pt,left=0pt,right=0pt,bottom=0pt,
+        boxrule=1pt, colframe=\fstAccent,
+        rounded corners,
+        interior style={color=\fstAccent},
+        segmentation style={color=white},
+        ]{%
+          \color{white}\bfseries\textsf{Ex.}%
+        }{%
+          \color{\fstAccent}\bfseries\textsf{#1}%
+        }%
+}
+
+\newcommand{\inlineEXOtcbox}[1]{
+  % Align with base line, the bottom line is almost the one of `y`
+  \raisebox{\dimexpr\depth-\fontchardp\font`y + .05em}{
+    % MANUAL TWEAKING
+    % Scaling to fit a line height
+    % Remove some space so that [exo|1] is included as if it was text
+    \!\!\!\!\!\:\scalebox{.75}{\EXOtcbox{#1}}\!\!\!\!\:
+  }
+}
+% In-line exercices:1 ends here
+
+% [[file:ganesha.org::*In-line exercices][In-line exercices:2]]
+\newcounter{IEcounter} % IE stands for Inline Exercise
+\setcounter{IEcounter}{0}
+% In-line exercices:2 ends here
+
+% [[file:ganesha.org::*In-line exercices][In-line exercices:3]]
+% Function that ignore its argument
+\newcommand{\ignoreArgument}[1]{\null}
+
+\setenotez{
+  list-name={Chapter exercises}, % Name of unumbered "list of endnotes" section
+  mark-cs = {\ignoreArgument}               % Style of mark (ie. marks are invisible)
+}
+
+% Printed style of "end notes"
+\DeclareInstance{enotez-list}{ganesha}{paragraph}{
+  notes-sep = .5\baselineskip,    % Small separation between exercises
+  format = \normalfont,           % Exercises are not really footnotes
+  number = \inlineEXOtcbox{#1}\quad,   % The exo stamped is put in the margin
+  number-format = \null           % Prevent a forced \normalfont (EXOtcbox asks for sf)
+}
+% In-line exercices:3 ends here
+
+% [[file:ganesha.org::*In-line exercices][In-line exercices:4]]
+\newcommand{\exo}{
+  % Display a boxed exo, with up-to-date counter
+  \inlineEXOtcbox{\stepcounter{IEcounter}\theIEcounter}
+  % Create an endnotemark (invisible)
+  \endnotemark%
+}
+
+\newcommand{\exodetails}[1]{
+  \endnotetext{#1}
+}
+% In-line exercices:4 ends here
+
+% [[file:ganesha.org::*In-line exercices][In-line exercices:5]]
+\newcommand{\printexercises}{
+  % \newpage%
+  \switchAccents%
+  \printendnotes[ganesha]%
+
+\begin{center}
+  \begin{newfamily}[pgfhan]
+    \color{gYellow}\pgfornament[width=3cm]{58}
+\end{newfamily}
+\end{center}
+
+  \switchAccents%
+}
+% In-line exercices:5 ends here
+
+% [[file:ganesha.org::*Exercises][Exercises:1]]
+\newcounter{exercise}
+\newcommand{\newexercise}{\stepcounter{exercise}}
+\newcommand{\bulletequestion}{\blacktriangleright}
+\newlist{equestions}{enumerate}{3}
+% Items are not part of the left margin
+% Numbers following the 1.a.i style
+\setlist[equestions]{
+  topsep = .5em,
+  itemsep = 0em,
+  parsep = .5em
+}
+\setlist[equestions, 1]{
+  label = \arabic*.\,,
+  font = \bfseries\(\bulletequestion\)\:\ganeshaquestionname~,
+  wide = 0pt,
+  resume=equestions\theexercise, % Reset counter when \theexercise increases
+}
+\setlist[equestions, 2]{
+  label* = \!\alph*.\,,
+  font = \bfseries\(\bulletequestion\)\:,
+  wide = 1em,
+  leftmargin = 1em,
+}
+\setlist[equestions, 3]{
+  label* = \!\roman*.\,,
+  font = \bfseries\(\bulletequestion\)\:,
+  wide = 1em,
+  leftmargin = 1em,
+}
+% Exercises:1 ends here
+
+% [[file:ganesha.org::*Exercises][Exercises:2]]
+\newenvironment{questions}{\equestions}{\endequestions}
+\newenvironment{subquestions}{\equestions}{\endequestions}
+\newenvironment{question}{
+  \renewcommand{\bulletequestion}{\blacktriangleright}\normalshape\item\itshape %
+}{
+  \par\noindent\ignorespacesafterend%
+}
+\newenvironment{hardquestion}{
+  % hspace for ''Question`` of a same level to be aligned
+  \renewcommand{\bulletequestion}{\hspace*{-.16em}\bigstar}\normalshape\item\itshape%
+}{
+  \par\noindent\ignorespacesafterend%
+}
+
+% Enforce normal shape after a question (outside the group generated by the environment)
+% Needed for intermediate text.
+\AddToHook{env/question/after}{\normalshape}
+
+% Hacky command for removing parsep when needed
+\newcommand{\noparskip}{\vspace*{-.5em}}
+% Exercises:2 ends here
+
+% [[file:ganesha.org::*Hints][Hints:1]]
+\gdef\hintrefname{x}%
+\ifdefined\printableversion
+  \newenvironment{hint}{
+    \par
+    \csname @beginparpenalty\endcsname10000 % Avoid breaking just before hint
+    \begin{minipage}{\textwidth}
+    \color{\fstAccent}\textsf{\textbf{\ganeshahintname.}}
+  }{
+    \end{minipage}
+}
+\else
+  \newenvironment{hint}{
+    \par % newline symbole hidden by Emacs...
+    \csname @beginparpenalty\endcsname10000 % Avoid breaking just before hint
+    \begin{minipage}{\textwidth}
+      \color{\fstAccent}\textsf{\textbf{\ganeshahintname.}}%
+      \switchocg{\hintrefname}{ (click to toggle hint)}
+      \begin{ocg}{no_ref_to_ocg}{\hintrefname}{0}%
+        \itshape%
+  }{
+    \end{ocg}%
+    \end{minipage}
+    \xdef\hintrefname{\hintrefname x}%
+  }
+\fi
+% Hints:1 ends here
+
+% [[file:ganesha.org::*Algorithms][Algorithms:1]]
+\newtcolorbox{algo}[2][]{
+  colback=white!0,
+  colframe=\fstAccent,
+  fonttitle=\bfseries\sffamily\color{\fstAccent},
+  colbacktitle=white,
+  enhanced,
+  boxed title style={colframe=white},
+  attach boxed title to top center={yshift=-3.5mm},
+  sharp corners,
+  title=\ganeshaalgorithmname\,\the\numexpr(\thealgorithm+1)\relax: {#2},
+  #1,
+  before upper ={\begin{algorithmic}[1]},
+  after upper ={\end{algorithmic}\stepcounter{algorithm}}
+}
+% Algorithms:1 ends here
+
+% [[file:ganesha.org::*Algorithms][Algorithms:2]]
+% \addto\captionenglish{
+\algrenewcommand\algorithmicrequire{\textbf{\sffamily\color{\fstAccent} Input:}}
+\algrenewcommand\algorithmicensure{\textbf{\sffamily\color{\fstAccent} Output:}}
+\algrenewcommand\algorithmicend{\textbf{\sffamily\color{\fstAccent}end}}
+\algrenewcommand\algorithmicdo{\textbf{\sffamily\color{\fstAccent}do}}
+\algrenewcommand\algorithmicwhile{\textbf{\sffamily\color{\fstAccent}while}}
+\algrenewcommand\algorithmicfor{\textbf{\sffamily\color{\fstAccent}for}}
+\algrenewcommand\algorithmicforall{\textbf{\sffamily\color{\fstAccent}forall}}
+\algrenewcommand\algorithmicloop{\textbf{\sffamily\color{\fstAccent}loop}}
+\algrenewcommand\algorithmicrepeat{\textbf{\sffamily\color{\fstAccent}repeat}}
+\algrenewcommand\algorithmicuntil{\textbf{\sffamily\color{\fstAccent}until}}
+\algrenewcommand\algorithmicprocedure{\textbf{\sffamily\color{\fstAccent}procedure}}
+\algrenewcommand\algorithmicfunction{\textbf{\sffamily\color{\fstAccent}function}}
+\algrenewcommand\algorithmicif{\textbf{\sffamily\color{\fstAccent}if}}
+\algrenewcommand\algorithmicthen{\textbf{\sffamily\color{\fstAccent}then}}
+\algrenewcommand\algorithmicelse{\textbf{\sffamily\color{\fstAccent}else}}
+\algrenewcommand\algorithmicreturn{\textbf{\sffamily\color{\fstAccent}return}}
+\algrenewcommand\algorithmicoutput{\textbf{\sffamily\color{\fstAccent}output}}
+% }
+
+\addto\captionfrench{
+\algrenewcommand\algorithmicrequire{\textbf{\sffamily\color{\fstAccent} Entrée:}}
+\algrenewcommand\algorithmicensure{\textbf{\sffamily\color{\fstAccent} Sortie:}}
+\algrenewcommand\algorithmicend{\textbf{\sffamily\color{\fstAccent}fin}}
+\algrenewcommand\algorithmicdo{\textbf{\sffamily\color{\fstAccent}faire}}
+\algrenewcommand\algorithmicwhile{\textbf{\sffamily\color{\fstAccent}tant que}}
+\algrenewcommand\algorithmicfor{\textbf{\sffamily\color{\fstAccent}pour}}
+\algrenewcommand\algorithmicforall{\textbf{\sffamily\color{\fstAccent}pour tout}}
+\algrenewcommand\algorithmicloop{\textbf{\sffamily\color{\fstAccent}boucle}}
+\algrenewcommand\algorithmicrepeat{\textbf{\sffamily\color{\fstAccent}répéter}}
+\algrenewcommand\algorithmicuntil{\textbf{\sffamily\color{\fstAccent}jusqu'à ce que}}
+\algrenewcommand\algorithmicprocedure{\textbf{\sffamily\color{\fstAccent}procédure}}
+\algrenewcommand\algorithmicfunction{\textbf{\sffamily\color{\fstAccent}fonction}}
+\algrenewcommand\algorithmicif{\textbf{\sffamily\color{\fstAccent}si}}
+\algrenewcommand\algorithmicthen{\textbf{\sffamily\color{\fstAccent}alors}}
+\algrenewcommand\algorithmicelse{\textbf{\sffamily\color{\fstAccent}sinon}}
+\algrenewcommand\algorithmicreturn{\textbf{\sffamily\color{\fstAccent}retourner}}
+\algrenewcommand\algorithmicoutput{\textbf{\sffamily\color{\fstAccent}produire}}
+}
+% Algorithms:2 ends here
+
+% [[file:ganesha.org::*Algorithms][Algorithms:3]]
+\tikzset{algpxIndentLine/.style={draw=\fstAccent, very thin}}
+
+\newcommand{\callstyle}[1]{\textsc{\textcolor{\sndAccent}{#1}}}
+\algrenewcommand\textproc{\callstyle}
+% Algorithms:3 ends here
+
+% [[file:ganesha.org::*Source code][Source code:1]]
+\tcbuselibrary{listings, minted, skins}
+\newtcblisting{sourcecode}[1][]{
+  listing only,
+  minted language=#1,
+  minted style=gruvbox-light,
+  colback=gWhite,
+  enhanced,
+  frame hidden,
+  minted options={
+    fontsize=\scriptsize,
+    tabsize=2,
+    breaklines,
+    autogobble
+  },
+  text width = 12cm, % Corresponds to 80 chars
+  before = \par\smallskip\centering,
+  after = \par
+}
+% Source code:1 ends here
+
+% [[file:ganesha.org::*Source code][Source code:2]]
+\newcommand{\inlinesourcecode}[2]{%
+  \mintinline{#1}{#2}
+}
+% Source code:2 ends here

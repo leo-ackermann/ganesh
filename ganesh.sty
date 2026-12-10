@@ -6,7 +6,7 @@
 
 % [[file:ganesha.org::*Packages][Packages:1]]
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ganesha}[2023/08/21 Ganesha package]
+\ProvidesPackage{ganesh}[2026/12/10 Ganesh package]
 % Packages:1 ends here
 
 % [[file:ganesha.org::*Packages][Packages:2]]
@@ -637,7 +637,6 @@ use color stack
 % Algorithms:1 ends here
 
 % [[file:ganesha.org::*Algorithms][Algorithms:2]]
-% \addto\captionenglish{
 \algrenewcommand\algorithmicrequire{\textbf{\sffamily\color{\fstAccent} Input:}}
 \algrenewcommand\algorithmicensure{\textbf{\sffamily\color{\fstAccent} Output:}}
 \algrenewcommand\algorithmicend{\textbf{\sffamily\color{\fstAccent}end}}
@@ -655,9 +654,8 @@ use color stack
 \algrenewcommand\algorithmicelse{\textbf{\sffamily\color{\fstAccent}else}}
 \algrenewcommand\algorithmicreturn{\textbf{\sffamily\color{\fstAccent}return}}
 \algrenewcommand\algorithmicoutput{\textbf{\sffamily\color{\fstAccent}output}}
-% }
 
-\addto\captionfrench{
+\addto\captionsfrench{
 \algrenewcommand\algorithmicrequire{\textbf{\sffamily\color{\fstAccent} Entrée:}}
 \algrenewcommand\algorithmicensure{\textbf{\sffamily\color{\fstAccent} Sortie:}}
 \algrenewcommand\algorithmicend{\textbf{\sffamily\color{\fstAccent}fin}}
@@ -689,6 +687,7 @@ use color stack
 \tcbuselibrary{listings, minted, skins}
 \newtcblisting{sourcecode}[1][]{
   listing only,
+  center,
   minted language=#1,
   minted style=gruvbox-light,
   colback=gWhite,

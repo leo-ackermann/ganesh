@@ -1,0 +1,195 @@
+% Created 2025-08-29 Fri 21:35
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{pdfpages}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{pgfornament}
+\usepackage{fontawesome5}
+\usepackage{afterpage}
+\usepackage{subcaption}
+\usepackage[tight]{minitoc}
+
+\usepackage[capitalise, nameinlink]{cleveref}
+
+\ifcsname endofdump\endcsname\endofdump\fi
+
+\date{\today}
+\title{Pattern matching algorithms in bioinformatics}
+
+
+\usepackage[nondraft, compact, printable]{ganesh}
+\renewcommand{\phForeword}{Ganesha}
+\renewcommand{\phTopic}   {A showcase document}
+\renewcommand{\phNEinfo}  {}
+\renewcommand{\phSEinfo}  {}
+
+\renewcommand{\headerleft}{Ganesh}
+\renewcommand{\headerright}{Showcase document}
+\usepackage{mathrsfs}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\DeclareCaptionFormat{myformat}{#1#2#3\hrulefill\vspace*{.5cm}}
+\captionsetup{width=0.8\textwidth}
+\captionsetup{font={small, color=gGray!70}, justification=centerlast}
+\captionsetup{labelfont={bf}}
+\captionsetup[figure]{format=myformat}
+\captionsetup[subfigure]{format=default}
+
+
+\begin{document}
+
+\doparttoc
+\faketableofcontents
+
+\makeprettyheader
+\part{Showcase}
+\section{This is a section}
+\subsection{This is a subsection}
+\subsubsection{This is a subsubsection}
+
+\section{Babel}
+You can include the \texttt{babel} package \textbf{before} Ganesh to get names of keywords (lemmas, algos, ...) changed accordingly.
+
+\section{Algorithms}
+
+\begin{algo}{Hash-based \textsf{Count} solver}
+  \Require A string \(S\), a pattern \(P\), a \emph{good} hash function \(\mathcal{H}\)
+  \Ensure The (possibly overestimated) number of occurences of \(P\) in \(S\)\\
+
+  \LComment{Use the algorithmx package under the hood}
+  \State \(fingerprint \leftarrow \mathcal{H}(P)\)
+  \State \(count \leftarrow 0\)
+  \For{\(i\in[0, |S|-|P|)\)}
+    \If{\(\mathcal{H}(S_{[i, i + |P|)}) = fingerprint\)}
+      \State \(count \leftarrow count + 1\)
+    \EndIf
+  \EndFor
+  \State\Return \(count\)
+\end{algo}
+
+\section{Code}
+
+\begin{sourcecode}[python]
+def id(n):
+  return n
+\end{sourcecode}
+
+\noindent
+But it's also possible to have them inline, eg. \inlinesourcecode{python}{lambda x: 2*x}
+
+\section{Boxes}
+
+\newganeshabox{pt_fstaccent}{gBlue}{}{}
+
+\begin{pt_fstaccent}
+  Eg.
+\end{pt_fstaccent}
+
+\section{Proof}
+
+\begin{proof}
+  Lorem ipsum
+\end{proof}
+
+\section{Figures}
+
+\section{Quotes}
+
+\begin{quote}[Author]
+  What a wonderful quote
+\end{quote}
+
+\section{Exercises}
+
+\begin{questions}
+  \begin{question}
+    This is the question
+    \begin{questions}
+      \begin{question}
+        This is the first subquestion
+      \end{question}
+      \begin{question}
+        This is the second one
+      \end{question}
+    \end{questions}
+  \end{question}
+\end{questions}
+
+\par\noindent
+The \texttt{hint} environnement is fancy on digital versions of the document: hidden by default, but revealed on click.
+
+\par\noindent
+The \texttt{answer} environnement looks akin the \texttt{proof} one, but will be hidden if the \texttt{student} option is used for ganesha.
+
+\section{Inline exercices}
+
+You can write inline exercices \exo and print them later on.%
+\exodetails{Lorem Ipsum exercice}%
+You just need to ensure \texttt{exo} and \texttt{exodetails} commands are in order
+
+\printexercises
+
+
+\section{Compilation breaker}
+By default, a ganesh document is considered a draft, and provides linenumbers on sides.\\
+
+\noindent
+You can prevent the file to compile with the \texttt{nondraft} option with the \texttt{nondrafterror} command. The later is typically included within \texttt{todo} commands, to avoid distibuting a final document with remaining task/placeholders.
+
+\section{A note on options}
+
+Options internally define a Latex variable. These can be set directly in a makefile script, to compile (eg.) jointly a teacher and a student version.
+
+
+
+\setcounter{IEcounter}{0}
+
+
+
+
+\newpage
+\part{This would be nice}
+
+\section{A ease use of the minitoc package}
+
+\begin{center}
+  \begin{minipage}[c]{.9\textwidth}
+    \begin{pt_fstaccent}
+    \vspace{-1.5em}
+    \renewcommand{\ptctitle}{}
+    \noptcrule
+    \parttoc
+    \vspace{-.5em}
+    \end{pt_fstaccent}
+  \end{minipage}
+\end{center}
+
+\section{Other boxes}
+
+So that one can easily pick a style
+
+\section{Nice figure setup}
+
+Move the \texttt{caption} and \texttt{subcaption} settings withing ganesha
+
+\begin{figure}
+  \centering
+  \(\blacksquare\)
+  \caption{A nice figure}
+\end{figure}
+
+
+
+
+
+\end{document}
